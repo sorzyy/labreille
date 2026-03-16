@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://labreillelespins.com/sitemap.xml
+
+# Interdire l'accès aux fichiers sensibles
+Disallow: /node_modules/
+Disallow: /.git/
+Disallow: /*.md$
+Disallow: /package.json
+Disallow: /package-lock.json

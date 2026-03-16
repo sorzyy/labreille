@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | La Breille-les-Pins</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" id="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-logo">
+        <div class="nav-logo-icon"><i data-lucide="tree-pine" style="width: 26px; height: 26px;"></i></div>
+        <span class="nav-logo-text">La Breille-les-Pins</span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html" class="nav-link">Accueil</a>
+        <a href="actualites.html" class="nav-link">Actualités</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="histoire.html" class="nav-link">Histoire</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+      </div>
+      <a href="contact.html" class="nav-cta">
+        <span>Nous contacter</span>
+        <span class="nav-cta-icon"><i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i></span>
+      </a>
+      <button class="mobile-menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section style="padding-top: 140px; padding-bottom: 80px; background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest) 100%); color: white;">
+    <div class="container">
+      <div class="animate-fade-up" style="max-width: 800px;">
+        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; opacity: 0.8;">
+          <a href="../index.html" style="color: white; text-decoration: none;">Accueil</a><span>/</span><span>Contact</span>
+        </div>
+        <h1 style="font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.1; margin-bottom: 1rem;">Contactez-<span style="color: var(--sand);">nous</span></h1>
+        <p style="font-size: 1.25rem; opacity: 0.9; max-width: 600px;">Notre équipe est à votre disposition pour répondre à vos questions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section">
+    <div class="container">
+      <div class="grid-2" style="gap: 4rem; align-items: start;">
+        <!-- Contact Info -->
+        <div class="animate-fade-up">
+          <span class="section-tag" style="justify-content: flex-start;"><i data-lucide="map-pin" style="width: 16px; height: 16px;"></i>Nos coordonnées</span>
+          <h2 class="section-title" style="text-align: left;">Venez nous rencontrer</h2>
+          <p style="color: var(--charcoal-light); font-size: 1.125rem; margin-bottom: 2rem;">La mairie est ouverte au public. N'hésitez pas à nous rendre visite.</p>
+          
+          <div style="display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 2rem;">
+            <div style="display: flex; align-items: flex-start; gap: 1rem;">
+              <div style="width: 48px; height: 48px; background: var(--forest-lighter); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--forest);">
+                <i data-lucide="map-pin" style="width: 24px; height: 24px;"></i>
+              </div>
+              <div>
+                <h4 style="font-weight: 700; color: var(--forest); margin-bottom: 0.25rem;">Adresse</h4>
+                <p style="color: var(--charcoal-light);">4 Rue Principale<br>49390 La Breille-les-Pins</p>
+              </div>
+            </div>
+            <div style="display: flex; align-items: flex-start; gap: 1rem;">
+              <div style="width: 48px; height: 48px; background: var(--forest-lighter); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--forest);">
+                <i data-lucide="phone" style="width: 24px; height: 24px;"></i>
+              </div>
+              <div>
+                <h4 style="font-weight: 700; color: var(--forest); margin-bottom: 0.25rem;">Téléphone</h4>
+                <p style="color: var(--charcoal-light);">02 41 52 02 82</p>
+              </div>
+            </div>
+            <div style="display: flex; align-items: flex-start; gap: 1rem;">
+              <div style="width: 48px; height: 48px; background: var(--forest-lighter); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--forest);">
+                <i data-lucide="mail" style="width: 24px; height: 24px;"></i>
+              </div>
+              <div>
+                <h4 style="font-weight: 700; color: var(--forest); margin-bottom: 0.25rem;">Email</h4>
+                <p style="color: var(--charcoal-light);">mairie.labreillelespins@orange.fr</p>
+              </div>
+            </div>
+            <div style="display: flex; align-items: flex-start; gap: 1rem;">
+              <div style="width: 48px; height: 48px; background: var(--forest-lighter); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--forest);">
+                <i data-lucide="clock" style="width: 24px; height: 24px;"></i>
+              </div>
+              <div>
+                <h4 style="font-weight: 700; color: var(--forest); margin-bottom: 0.25rem;">Horaires</h4>
+                <p style="color: var(--charcoal-light);">Lundi : 9h00 - 12h00 / 14h00 - 17h00<br>Mercredi : 9h00 - 12h00 / 14h00 - 17h00<br>Vendredi : 9h00 - 12h00 / 14h00 - 17h00</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="map-container animate-fade-up">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2696.0!2d-0.05!3d47.25!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDfCsDE1JzAwLjAiTiAwwrAwMyczOC4wIlc!5e0!3m2!1sfr!2sfr!4v1600000000000" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+        
+        <!-- Contact Form -->
+        <div class="animate-fade-up" data-delay="0.1">
+          <div style="background: white; padding: 2.5rem; border-radius: 24px; box-shadow: var(--shadow-lg);">
+            <h3 style="font-family: var(--font-display); font-size: 1.75rem; color: var(--forest); margin-bottom: 0.5rem;">Envoyez-nous un message</h3>
+            <p style="color: var(--charcoal-light); margin-bottom: 2rem;">Remplissez le formulaire ci-dessous.</p>
+            
+            <form onsubmit="event.preventDefault(); alert('Message envoyé !');">
+              <div class="grid-2" style="gap: 1rem;">
+                <div class="form-group">
+                  <label class="form-label">Prénom *</label>
+                  <input type="text" class="form-input" placeholder="Jean" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Nom *</label>
+                  <input type="text" class="form-input" placeholder="Dupont" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email *</label>
+                <input type="email" class="form-input" placeholder="jean.dupont@email.com" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Sujet *</label>
+                <select class="form-select" required>
+                  <option value="">Sélectionnez un sujet</option>
+                  <option value="etat-civil">État civil</option>
+                  <option value="urbanisme">Urbanisme</option>
+                  <option value="dechets">Déchets</option>
+                  <option value="eau">Eau</option>
+                  <option value="autre">Autre</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Message *</label>
+                <textarea class="form-textarea" placeholder="Votre message..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <span>Envoyer le message</span>
+                <span class="btn-icon"><i data-lucide="send" style="width: 16px; height: 16px;"></i></span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" style="background: var(--cream-dark);">
+    <div class="container">
+      <div class="section-header animate-fade-up">
+        <span class="section-tag"><i data-lucide="help-circle" style="width: 16px; height: 16px;"></i>FAQ</span>
+        <h2 class="section-title">Questions fréquentes</h2>
+      </div>
+      
+      <div style="max-width: 800px; margin: 0 auto;">
+        <div class="accordion-item animate-fade-up">
+          <div class="accordion-header" onclick="this.parentElement.classList.toggle('active')">
+            <span class="accordion-title">Comment obtenir un acte d'état civil ?</span>
+            <i data-lucide="chevron-down" class="accordion-icon" style="width: 20px; height: 20px;"></i>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-body">Vous pouvez demander vos actes en mairie sur présentation d'une pièce d'identité.</div>
+          </div>
+        </div>
+        <div class="accordion-item animate-fade-up" data-delay="0.1">
+          <div class="accordion-header" onclick="this.parentElement.classList.toggle('active')">
+            <span class="accordion-title">Quels sont les délais pour un permis de construire ?</span>
+            <i data-lucide="chevron-down" class="accordion-icon" style="width: 20px; height: 20px;"></i>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-body">Le délai d'instruction est de 2 mois, prolongeable à 3 mois en cas d'avis spécialisés.</div>
+          </div>
+        </div>
+        <div class="accordion-item animate-fade-up" data-delay="0.2">
+          <div class="accordion-header" onclick="this.parentElement.classList.toggle('active')">
+            <span class="accordion-title">Comment signaler un problème sur la voie publique ?</span>
+            <i data-lucide="chevron-down" class="accordion-icon" style="width: 20px; height: 20px;"></i>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-body">Appelez la mairie au 02 41 52 02 82 ou utilisez le formulaire de contact.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+            <div class="footer-logo-icon"><i data-lucide="tree-pine" style="width: 24px; height: 24px;"></i></div>
+            <span style="font-family: var(--font-display); font-weight: 700; font-size: 1.375rem;">La Breille-les-Pins</span>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="actualites.html">Actualités</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="histoire.html">Histoire</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Contact</h4>
+          <ul class="footer-links">
+            <li>📞 02 41 52 02 82</li>
+            <li>✉️ mairie.labreillelespins@orange.fr</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p style="font-size: 0.875rem; opacity: 0.6;">© 2025 Mairie de La Breille-les-Pins</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+    gsap.registerPlugin(ScrollTrigger);
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    });
+    document.querySelectorAll('.animate-fade-up').forEach(el => {
+      gsap.fromTo(el, { y: 40, opacity: 0 }, {
+        y: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 85%' },
+        delay: el.dataset.delay ? parseFloat(el.dataset.delay) : 0
+      });
+    });
+  </script>
+</body>
+</html>

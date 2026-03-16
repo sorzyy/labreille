@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actualités | La Breille-les-Pins</title>
+  <meta name="description" content="Toutes les actualités de La Breille-les-Pins. Événements, projets municipaux, vie locale et environnement.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .page-header {
+      background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest) 100%);
+      color: var(--white);
+      padding: 140px 0 80px;
+      text-align: center;
+    }
+    .page-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      margin-bottom: 1rem;
+    }
+    .page-subtitle {
+      font-size: 1.125rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .content-layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 3rem;
+      padding: 4rem 0;
+    }
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .sidebar-box {
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    .sidebar-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--forest);
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--sand);
+    }
+    .category-list, .archive-list {
+      list-style: none;
+    }
+    .category-list li, .archive-list li {
+      margin-bottom: 0.75rem;
+    }
+    .category-list a, .archive-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--charcoal-light);
+      text-decoration: none;
+      padding: 0.5rem;
+      border-radius: var(--radius-sm);
+      transition: all 0.3s;
+    }
+    .category-list a:hover, .archive-list a:hover {
+      background: var(--beige-light);
+      color: var(--forest);
+    }
+    .category-list a i, .archive-list a i {
+      width: 18px;
+      height: 18px;
+      color: var(--sand);
+    }
+    .newsletter-sidebar {
+      background: linear-gradient(135deg, var(--forest) 0%, var(--forest-light) 100%);
+      color: var(--white);
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+    }
+    .newsletter-sidebar h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .newsletter-sidebar p {
+      font-size: 0.875rem;
+      opacity: 0.9;
+      margin-bottom: 1rem;
+    }
+    .newsletter-sidebar input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: var(--radius-full);
+      margin-bottom: 0.75rem;
+    }
+    .newsletter-sidebar button {
+      width: 100%;
+      padding: 0.75rem;
+      background: var(--sand);
+      color: var(--forest-dark);
+      border: none;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .newsletter-sidebar button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .news-item {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-spring);
+    }
+    .news-item:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-xl);
+    }
+    .news-image {
+      aspect-ratio: 16/10;
+      overflow: hidden;
+    }
+    .news-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+    .news-item:hover .news-image img {
+      transform: scale(1.08);
+    }
+    .news-content {
+      padding: 1.25rem;
+    }
+    .news-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.875rem;
+      color: var(--charcoal-light);
+    }
+    .news-category {
+      padding: 0.25rem 0.75rem;
+      background: var(--forest);
+      color: var(--white);
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .news-title {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+    }
+    .news-excerpt {
+      font-size: 0.9375rem;
+      color: var(--charcoal-light);
+      margin-bottom: 1rem;
+    }
+    .news-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--forest);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.9375rem;
+    }
+    .news-link:hover {
+      color: var(--sand-dark);
+    }
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 3rem;
+    }
+    .pagination a, .pagination span {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    .pagination a {
+      background: var(--white);
+      color: var(--forest);
+      box-shadow: var(--shadow-sm);
+    }
+    .pagination a:hover {
+      background: var(--forest);
+      color: var(--white);
+    }
+    .pagination span.current {
+      background: var(--forest);
+      color: var(--white);
+    }
+    @media (max-width: 992px) {
+      .content-layout { grid-template-columns: 1fr; }
+      .sidebar { order: -1; }
+      .news-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Progress Bar -->
+  <div class="progress-container">
+    <div class="progress-fill" id="progressBar"></div>
+  </div>
+  <div class="progress-text" id="progressText">0%</div>
+
+  <!-- Navigation - BEIGE VISIBLE -->
+  <nav class="nav" id="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-logo">
+        <div class="nav-logo-icon">
+          <i data-lucide="tree-pine" style="width: 26px; height: 26px;"></i>
+        </div>
+        <span class="nav-logo-text">La Breille-les-Pins</span>
+      </a>
+      
+      <div class="nav-links">
+        <a href="../index.html" class="nav-link">Accueil</a>
+        <a href="actualites.html" class="nav-link active">Actualités</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="histoire.html" class="nav-link">Histoire</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+      
+      <a href="contact.html" class="nav-cta">
+        <span>Nous contacter</span>
+        <span class="nav-cta-icon">
+          <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+        </span>
+      </a>
+      
+      <button class="mobile-menu-btn" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <div class="animate-fade-up">
+        <span class="section-tag" style="justify-content: center; color: var(--sand); border-color: rgba(255,255,255,0.3);">
+          <i data-lucide="radio" style="width: 16px; height: 16px;"></i>Actualités
+        </span>
+        <h1 class="page-title">Les dernières informations</h1>
+        <p class="page-subtitle">Restez informés des événements, projets municipaux et actualités de La Breille-les-Pins</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Filters -->
+  <div style="background: var(--cream); padding: 1.5rem 0; border-bottom: 1px solid rgba(27,67,50,0.1);">
+    <div class="container">
+      <div class="filters" style="margin: 0;">
+        <button class="filter-btn active" data-filter="all">Toutes</button>
+        <button class="filter-btn" data-filter="municipal">Municipal</button>
+        <button class="filter-btn" data-filter="environnement">Environnement</button>
+        <button class="filter-btn" data-filter="vie-locale">Vie locale</button>
+        <button class="filter-btn" data-filter="culture">Culture</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="container">
+    <div class="content-layout">
+      <!-- News Grid -->
+      <div class="news-grid">
+        <article class="news-item animate-fade-up filter-item" data-category="municipal">
+          <div class="news-image">
+            <img src="https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?w=600&q=80" alt="Conseil municipal">
+          </div>
+          <div class="news-content">
+            <div class="news-meta">
+              <span class="news-category">Municipal</span>
+              <span><i data-lucide="calendar" style="width: 14px; height: 14px; vertical-align: middle;"></i> 11 février 2025</span>
+            </div>
+            <h2 class="news-title">Conseil municipal — Vote du budget 2025</h2>
+            <p class="news-excerpt">Réunion du Conseil Municipal à 18h00. À l'ordre du jour : vote du budget primitif et présentation des projets pour l'année.</p>
+            <a href="#" class="news-link">Lire la suite <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i></a>
+          </div>
+        </article>
+
+        <article class="news-item animate-fade-up filter-item" data-category="environnement">
+          <div class="news-image">
+            <img src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?w=600&q=80" alt="Forêt">
+          </div>
+          <div class="news-content">
+            <div class="news-meta">
+              <span class="news-category">Environnement</span>
+              <span><i data-lucide="calendar" style="width: 14px; height: 14px; vertical-align: middle;"></i> Jusqu'au 30 juin</span>
+            </div>
+            <h2 class="news-title">Obligations légales de débroussaillement</h2>
+            <p class="news-excerpt">Arrêté cadre n°2023-DRAAF-39. Tous les propriétaires doivent débroussailler avant le 30 juin pour prévenir les incendies.</p>
+            <a href="#" class="news-link">Lire la suite <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i></a>
+          </div>
+        </article>
+
+        <article class="news-item animate-fade-up filter-item" data-category="vie-locale">
+          <div class="news-image">
+            <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=600&q=80" alt="Pêche">
+          </div>
+          <div class="news-content">
+            <div class="news-meta">
+              <span class="news-category">Vie locale</span>
+              <span><i data-lucide="calendar" style="width: 14px; height: 14px; vertical-align: middle;"></i> 28 février 2025</span>
+            </div>
+            <h2 class="news-title">Ouverture de la pêche à l'étang des Loges</h2>
+            <p class="news-excerpt">La saison de pêche 2025 ouvre le 28 février. Cartes disponibles à la mairie. Profitez de ce lieu privilégié de la commune.</p>
+            <a href="#" class="news-link">Lire la suite <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i></a>
+          </div>
+        </article>
+
+        <article class="news-item animate-fade-up filter-item" data-category="culture">
+          <div class="news-image">
+            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&q=80" alt="Concert">
+          </div>
+          <div class="news-content">
+            <div class="news-meta">
+              <span class="news-category">Culture</span>
+              <span><i data-lucide="calendar" style="width: 14px; height: 14px; vertical-align: middle;"></i> 15 mars 2025</span>
+            </div>
+            <h2 class="news-title">Concert de printemps au village</h2>
+            <p class="news-excerpt">L'association culturelle vous invite à son concert annuel. Une soirée musicale dans la salle des fêtes à 20h30.</p>
+            <a href="#" class="news-link">Lire la suite <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i></a>
+          </div>
+        </article>
+
+        <article class="news-item animate-fade-up filter-item" data-category="municipal">
+          <div class="news-image">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80" alt="Travaux">
+          </div>
+          <div class="news-content">
+            <div class="news-meta">
+              <span class="news-category">Municipal</span>
+              <span><i data-lucide="calendar" style="width: 14px; height: 14px; vertical-align: middle;"></i> 1er avril 2025</span>
+            </div>
+            <h2 class="news-title">Travaux de voirie — Rue Principale</h2>
+            <p class="news-excerpt">Des travaux de rénovation de la voirie sont prévus du 1er au 15 avril. Circulation alternée et stationnement interdit.</p>
+            <a href="#" class="news-link">Lire la suite <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i></a>
+          </div>
+        </article>
+
+        <article class="news-item animate-fade-up filter-item" data-category="vie-locale">
+          <div class="news-image">
+            <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600&q=80" alt="Marché">
+          </div>
+          <div class="news-content">
+            <div class="news-meta">
+              <span class="news-category">Vie locale</span>
+              <span><i data-lucide="calendar" style="width: 14px; height: 14px; vertical-align: middle;"></i> Tous les dimanches</span>
+            </div>
+            <h2 class="news-title">Marché fermier du dimanche matin</h2>
+            <p class="news-excerpt">Retrouvez les producteurs locaux sur la place de la mairie tous les dimanches de 8h à 13h. Produits frais et artisanaux.</p>
+            <a href="#" class="news-link">Lire la suite <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i></a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-box animate-fade-up">
+          <h3 class="sidebar-title"><i data-lucide="folder" style="width: 20px; height: 20px; vertical-align: middle; margin-right: 0.5rem;"></i>Catégories</h3>
+          <ul class="category-list">
+            <li><a href="#"><i data-lucide="building-2"></i> Municipal <span style="margin-left: auto;">(12)</span></a></li>
+            <li><a href="#"><i data-lucide="leaf"></i> Environnement <span style="margin-left: auto;">(8)</span></a></li>
+            <li><a href="#"><i data-lucide="users"></i> Vie locale <span style="margin-left: auto;">(15)</span></a></li>
+            <li><a href="#"><i data-lucide="music"></i> Culture <span style="margin-left: auto;">(6)</span></a></li>
+            <li><a href="#"><i data-lucide="heart-pulse"></i> Santé <span style="margin-left: auto;">(3)</span></a></li>
+            <li><a href="#"><i data-lucide="graduation-cap"></i> Éducation <span style="margin-left: auto;">(4)</span></a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-box animate-fade-up" data-delay="0.1">
+          <h3 class="sidebar-title"><i data-lucide="archive" style="width: 20px; height: 20px; vertical-align: middle; margin-right: 0.5rem;"></i>Archives</h3>
+          <ul class="archive-list">
+            <li><a href="#"><i data-lucide="calendar-days"></i> Février 2025</a></li>
+            <li><a href="#"><i data-lucide="calendar-days"></i> Janvier 2025</a></li>
+            <li><a href="#"><i data-lucide="calendar-days"></i> Décembre 2024</a></li>
+            <li><a href="#"><i data-lucide="calendar-days"></i> Novembre 2024</a></li>
+            <li><a href="#"><i data-lucide="calendar-days"></i> Octobre 2024</a></li>
+            <li><a href="#"><i data-lucide="calendar-days"></i> Archives antérieures</a></li>
+          </ul>
+        </div>
+
+        <div class="newsletter-sidebar animate-fade-up" data-delay="0.2">
+          <h3><i data-lucide="mail" style="width: 20px; height: 20px; vertical-align: middle; margin-right: 0.5rem;"></i>Newsletter</h3>
+          <p>Recevez les actualités directement dans votre boîte mail.</p>
+          <form onsubmit="event.preventDefault(); alert('Inscription confirmée !');">
+            <input type="email" placeholder="Votre email" required>
+            <button type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <a href="#"><i data-lucide="chevron-left" style="width: 20px; height: 20px;"></i></a>
+      <span class="current">1</span>
+      <a href="#">2</a>
+      <a href="#">3</a>
+      <a href="#"><i data-lucide="chevron-right" style="width: 20px; height: 20px;"></i></a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer" style="margin-top: 4rem;">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+            <div class="footer-logo-icon"><i data-lucide="tree-pine" style="width: 24px; height: 24px;"></i></div>
+            <span style="font-family: var(--font-display); font-weight: 700; font-size: 1.375rem;">La Breille-les-Pins</span>
+          </div>
+          <p style="font-size: 0.9375rem; opacity: 0.7;">Commune du Maine-et-Loire au cœur du Val de Loire.</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="actualites.html">Actualités</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="histoire.html">Histoire</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Contact</h4>
+          <ul class="footer-links">
+            <li>📞 02 41 52 02 82</li>
+            <li>✉️ mairie.labreillelespins@orange.fr</li>
+            <li>📍 4 Rue Principale, 49390</li>
+            <li>🕐 Lun/Mer/Ven : 9h-12h / 14h-17h</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Liens utiles</h4>
+          <ul class="footer-links">
+            <li><a href="#">Mentions légales</a></li>
+            <li><a href="#">Accessibilité</a></li>
+            <li><a href="#" style="color: #FCA5A5;">🔥 Risque incendie</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p style="font-size: 0.875rem; opacity: 0.6;">© 2025 Mairie de La Breille-les-Pins</p>
+        <p style="font-size: 0.875rem; opacity: 0.6;">Tous droits réservés</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Progress Bar
+    function updateProgress(percent) {
+      document.getElementById('progressBar').style.width = percent + '%';
+      document.getElementById('progressText').textContent = percent + '%';
+    }
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      updateProgress(Math.round(scrolled));
+    });
+    
+    lucide.createIcons();
+    gsap.registerPlugin(ScrollTrigger);
+    
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    });
+    
+    document.querySelectorAll('.animate-fade-up').forEach(el => {
+      gsap.fromTo(el, { y: 40, opacity: 0 }, {
+        y: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 85%' },
+        delay: el.dataset.delay ? parseFloat(el.dataset.delay) : 0
+      });
+    });
+    
+    // Filters
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.filter-item').forEach(item => {
+          if (filter === 'all' || item.dataset.category === filter) {
+            gsap.to(item, { opacity: 1, scale: 1, duration: 0.3, display: 'block' });
+          } else {
+            gsap.to(item, { opacity: 0, scale: 0.95, duration: 0.3, display: 'none' });
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
